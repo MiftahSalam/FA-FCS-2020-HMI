@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Qt: Package Active Kit to dist/ (Git Version)",
+      "type": "shell",
+      "command": "${workspaceFolder}/build.sh",
+      "args": ["${command:cmake.buildKit}", "${command:cmake.buildType}"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"],
+      "detail": "Builds active CMake kit into builds/<kit>/<type> and exports to dist/"
+    },
+    {
+      "label": "Qt: Package Release to dist/ (Git Version)",
+      "type": "shell",
+      "command": "${workspaceFolder}/build.sh",
+      "args": ["${command:cmake.buildKit}", "Release"],
+      "group": "build",
+      "problemMatcher": ["$gcc"],
+      "detail": "Forces a Release build of the active kit and exports to dist/"
+    }
+  ]
+}

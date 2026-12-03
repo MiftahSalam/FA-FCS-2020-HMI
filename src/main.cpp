@@ -65,6 +65,7 @@ QString loadStylesheetFile( const QString &path );
 int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
+    a.setApplicationVersion(APP_VERSION);
 
 #ifdef USE_LOG4QT
     initializeRootLogger();

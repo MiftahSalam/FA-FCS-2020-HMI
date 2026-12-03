@@ -1,4 +1,9 @@
 {
   "cmake.options.statusBarVisibility": "visible",
-  "cmake.buildDirectory": "${workspaceFolder}/builds/${buildKit}/${buildType}"
+  "cmake.buildDirectory": "${workspaceFolder}/builds/${buildKit}/${buildType}",
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "clangd.arguments": [
+    "--compile-commands-dir=${workspaceFolder}",
+    "--header-insertion=never"
+  ]
 }

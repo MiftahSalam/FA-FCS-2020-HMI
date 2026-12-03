@@ -1,5 +1,7 @@
 cmake_minimum_required(VERSION 3.18)
 
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 project(FA-FCS-HMI LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 11)
@@ -14,6 +16,22 @@ set(CMAKE_AUTOUIC_SEARCH_PATHS "${CMAKE_CURRENT_SOURCE_DIR}/src")
 option(USE_LOG4QT "Build with log4qt logging support" ON)
 option(USE_AMQP "Build with AMQP messaging support" OFF)
 set(LOG4QT_ROOT "/usr/local/log4qt" CACHE PATH "log4qt installation prefix")
+
+execute_process(
+    COMMAND git describe --tags --always --dirty
+    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+    OUTPUT_VARIABLE GIT_TAG_VERSION
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+    ERROR_QUIET
+)
+
+if(NOT GIT_TAG_VERSION)
+    set(GIT_TAG_VERSION "0.0.0-dev")
+endif()
+
+# Strip leading 'v' if present (e.g., v1.2.0 -> 1.2.0)
+string(REGEX REPLACE "^v" "" APP_VERSION "${GIT_TAG_VERSION}")
+add_compile_definitions(APP_VERSION="${APP_VERSION}")
 
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Core Gui Widgets Network Test SerialPort)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core Gui Widgets Network Test SerialPort)
